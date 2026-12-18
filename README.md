@@ -1,18 +1,32 @@
+# Fairness Intervention Playbook
+
+**Version 1.1** · Part of the AI Fairness Playbook series: [Audit](https://github.com/Trepolia/AI-Fairness-Audit-Playbook) → Intervention → [Implementation](https://github.com/Trepolia/Fairness-Implementation-Playbook)
+
 ## Executive Summary
 
 **Target audience:** ML engineers and data scientists implementing fairness improvements
 
-**Purpose:** Practical guide for applying fairness interventions across the ML pipeline and
+**Purpose:** Practical guide for applying fairness interventions across the ML pipeline. It helps you:
 - **Analyze causal mechanisms of bias** by mapping relationships between protected attributes, features, and outcomes.
 - **Design pre-processing interventions** by transforming, reweighting, and resampling your data.
 - **Implement fairness-aware modeling** by incorporating constraints, adversarial techniques, and regularization.
 - **Apply post-processing techniques** by optimizing thresholds and calibrating outputs.
 - **Create integrated intervention strategies** by combining techniques across the ML pipeline.
 
-**Prerequisites:** Completed fairness audit identifying specific issues to address
+**Prerequisites:** A completed fairness audit (for example with the [AI Fairness Audit Playbook](https://github.com/Trepolia/AI-Fairness-Audit-Playbook)) that identifies the specific issues to address.
+
+## Toolkits
+
+| Toolkit | Role | What you get |
+|---|---|---|
+| [Causal Fairness Toolkit](./causal-fairness-toolkit.md) | Diagnosis | Causal graph, pathway classification, counterfactual tests, intervention points |
+| [Pre-Processing Toolkit](./pre-processing-toolkit.md) | Data fix | Technique catalogue, selection decision tree, configuration and evaluation guidance |
+| [In-Processing Toolkit](./in-processing-toolkit.md) | Model fix | Architecture analysis, technique decision tree, implementation patterns, verification |
+| [Post-Processing Toolkit](./post-processing-toolkit.md) | Output fix | Threshold optimisation, calibration, transformation selection, integration workflow |
+| [Case study: loan approval](./case-study.md) | Worked example | Causal analysis of a gender gap in loan approvals |
 
 ## Introduction
-The Counterfactual Analysis Framework enables evaluation of whether an AI system exhibits causal discrimination by examining how predictions would change under counterfactual scenarios where protected attributes take different values.
+This playbook helps teams move from audit findings to effective fixes. It starts by diagnosing *why* bias exists, using causal analysis and counterfactual tests, and then selects interventions at the data, model or prediction level based on that diagnosis.
 
 ### When to Use This Playbook
 
@@ -99,7 +113,7 @@ To implement the toolkits above, the framework relies on several foundational mo
 
 A comprehensive framework explicitly addresses **intersectionality**, as discrimination often operates through unique pathways for individuals with overlapping marginalized identities. The playbook requires modeling **interaction terms** between attributes and using **intersectional causal graphs** to ensure that interventions do not leave compound discrimination mechanisms unaddressed.
 
-### ****Evaluation and Trade-off Analysis****
+### Evaluation and Trade-off Analysis
 
 Finally, the framework includes an **evaluation approach** that explicitly assesses **trade-offs** between fairness improvements and predictive performance. This ensures that practitioners can find an optimal balance between maintaining model utility and achieving ethical and legal fairness objectives.
 
@@ -195,8 +209,8 @@ The final step is navigating the **Pareto frontier**—the set of optimal soluti
 
 ### **1. Time Requirements and Speed of Deployment**
 The time required for intervention varies significantly depending on the stage of the pipeline being addressed:
-*   **Rapid Interventions (Post-Processing):** These are the most time-efficient. Techniques like threshold adjustment can be deployed in as little as **three days**, whereas model retraining often takes months due to development, validation, and regulatory review cycles.
-*   **Development Overhead (In-Processing):** Embedding fairness directly into models increases computational and human time. **Constraint optimization** typically increases training time by **30–50%**.
+*   **Rapid Interventions (Post-Processing):** These are the most time-efficient. Techniques like threshold adjustment can often be deployed within **days**, whereas model retraining often takes months due to development, validation, and regulatory review cycles.
+*   **Development Overhead (In-Processing):** Embedding fairness directly into models increases computational and human time. **Constraint optimization** typically adds noticeable training time (estimates of 30–50% are common; benchmark on your own pipeline).
 *   **Foundational Efforts (Causal & Data Auditing):** Causal modeling is an **iterative process** that evolves as domain knowledge improves. Comprehensive data auditing is resource-intensive, particularly for high-dimensional datasets, but is a prerequisite for effective intervention.
 
 ### **2. Necessary Expertise**
@@ -214,3 +228,11 @@ Interventions are designed to slot into various stages of standard ML workflows:
 *   **Training Loop Extensions:** **In-processing** interventions extend conventional training procedures by modifying loss functions or adding **gradient reversal layers**.
 *   **Production & Black-Box Support:** **Post-processing** is highly compatible with existing production pipelines because it sits between the model output and the final decision interface. It is the only option for **black-box or legacy systems** where model internals cannot be accessed.
 *   **Governance and Accountability:** All interventions must be integrated with **GRC (Governance, Risk, and Compliance)** frameworks. This includes maintaining **audit trails**, documenting selection rationales, and communicating trade-offs to stakeholders using visualizations like radar charts or Pareto plots.
+
+## Disclaimer
+
+This playbook is a practical methodology, not legal advice. Figures in examples are illustrative unless a source is cited; benchmark interventions on your own data.
+
+## License
+
+Licensed under [CC BY-NC 4.0](./LICENSE). See [CHANGELOG](./CHANGELOG.md) for version history.

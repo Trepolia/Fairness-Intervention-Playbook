@@ -1,6 +1,10 @@
+# Case Study: Loan Approval at a Mid-Sized Bank
+
+> **Illustrative scenario.** The bank, data and results are hypothetical and were created to demonstrate the playbook.
+
 ## Executive Summary
 
-**Target audience:** ML engineers and data scientists implementing fairness improvements at mid-sized bank implementing a machine learning system for loan approval decisions.
+**Target audience:** ML engineers and data scientists implementing fairness improvements at a mid-sized bank implementing a machine learning system for loan approval decisions.
 
 **Purpose:**  To identify the underlying mechanisms creating unfairness, that will guide selection of appropriate interventions.
 
