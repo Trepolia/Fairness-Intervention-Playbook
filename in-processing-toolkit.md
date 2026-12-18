@@ -151,7 +151,7 @@ This pattern uses Lagrangian methods to transform hard fairness constraints into
 
 **Implementation Considerations:**
 - May require specialized solvers
-- Often increases training time by 30-50%
+- Often increases training time noticeably (30–50% is a common estimate; benchmark on your pipeline)
 - Works best with convex loss functions
 
 ### Pattern 2: Adversarial Debiasing for Neural Networks
